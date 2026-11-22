@@ -17,8 +17,9 @@ import {
 
 import { redirectToWikimediaLogin } from "../auth/login";
 import { readSession } from "../auth/session";
-import { apiErrorMessage, getContributions } from "../services/api";
-import type { ContributionRecord } from "../services/types";
+import { apiErrorMessage, getContributions, getLanguages } from "../services/api";
+import LanguageSelect, { languageCode } from "../components/lexeme/LanguageSelect";
+import type { ContributionRecord, Language } from "../services/types";
 
 function formatDate(value: string | null): string {
   if (!value) {
@@ -50,6 +51,47 @@ const ContributionsPage: React.FC = () => {
   const [loading, setLoading] = useState(Boolean(username));
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [languages, setLanguages] = useState<Language[]>([]);
+  const [languagesLoading, setLanguagesLoading] = useState(false);
+  const [languageError, setLanguageError] = useState<string | null>(null);
+  const [languageAttempt, setLanguageAttempt] = useState(0);
+  const [selectedLanguage, setSelectedLanguage] = useState<Language | null>(null);
+  const langCode = selectedLanguage ? languageCode(selectedLanguage) : undefined;
+
+  useEffect(() => {
+    if (!username) {
+      setLanguages([]);
+      setSelectedLanguage(null);
+      setLanguagesLoading(false);
+      setLanguageError(null);
+      return undefined;
+    }
+
+    let cancelled = false;
+    setLanguagesLoading(true);
+    setLanguageError(null);
+
+    getLanguages()
+      .then((data) => {
+        if (!cancelled) {
+          setLanguages(data);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setLanguageError(apiErrorMessage(err));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLanguagesLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [username, languageAttempt]);
 
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -78,7 +120,7 @@ const ContributionsPage: React.FC = () => {
     setLoading(true);
     setError(null);
 
-    getContributions({ username })
+    getContributions({ username, langCode })
       .then((data) => {
         if (!cancelled) {
           setRows(data);
@@ -99,7 +141,7 @@ const ContributionsPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [username, attempt]);
+  }, [username, langCode, attempt]);
 
   return (
     <Box>
@@ -113,6 +155,30 @@ const ContributionsPage: React.FC = () => {
             : "Pronunciations saved on Wikidata."}
         </Typography>
       </Box>
+
+      {username && (
+        <Box sx={{ maxWidth: 420, mb: 2 }}>
+          <LanguageSelect
+            languages={languages}
+            value={selectedLanguage}
+            loading={languagesLoading}
+            onChange={setSelectedLanguage}
+          />
+          {languageError && (
+            <Alert
+              severity="error"
+              sx={{ mt: 1 }}
+              action={
+                <Button color="inherit" size="small" onClick={() => setLanguageAttempt((current) => current + 1)}>
+                  Try again
+                </Button>
+              }
+            >
+              {languageError}
+            </Alert>
+          )}
+        </Box>
+      )}
 
       {!username && (
         <Paper variant="outlined" sx={{ p: 3, backgroundColor: "#f8f9fa", borderColor: "#a2a9b1" }}>
