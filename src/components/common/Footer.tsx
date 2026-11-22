@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Link, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 
 const labelSx = {
   color: "#72777d",
@@ -69,6 +70,10 @@ const Footer: React.FC = () => {
             sx={{ color: "#72777d", whiteSpace: "nowrap" }}
           >
             Report technical problems on our phabricator board.
+          </Link>
+          {" | "}
+          <Link component={RouterLink} to="/privacy" sx={{ color: "#72777d", whiteSpace: "nowrap" }}>
+            Privacy
           </Link>
         </Typography>
 

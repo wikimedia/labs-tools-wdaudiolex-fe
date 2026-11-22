@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import ContributionsPage from "./pages/ContributionsPage";
 import HelpPage from "./pages/HelpPage";
 import OAuthCallbackPage from "./pages/OAuthCallbackPage";
+import PrivacyPage from "./pages/PrivacyPage";
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,7 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "contributions", element: <ContributionsPage /> },
       { path: "help", element: <HelpPage /> },
+      { path: "privacy", element: <PrivacyPage /> },
       { path: "oauth-callback", element: <OAuthCallbackPage /> }
     ]
   }
