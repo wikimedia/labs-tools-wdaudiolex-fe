@@ -228,6 +228,7 @@ const HomePage: React.FC = () => {
               }}
             >
               <PronunciationFileList
+                key={selectedLang}
                 files={files}
                 loading={filesLoading}
                 error={filesError}

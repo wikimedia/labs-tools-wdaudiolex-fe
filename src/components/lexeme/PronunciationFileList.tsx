@@ -1,13 +1,18 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import ClearIcon from "@mui/icons-material/Clear";
+import FilterListIcon from "@mui/icons-material/FilterList";
 import {
   Alert,
   Box,
   Button,
   CircularProgress,
+  IconButton,
+  InputAdornment,
   Link,
   List,
   ListItemButton,
   ListItemText,
+  TextField,
   Typography,
 } from "@mui/material";
 
@@ -28,6 +33,11 @@ function fileKey(file: CommonsFile, index: number): string {
   return file.title || `file-${index}`;
 }
 
+function matchesFilter(file: CommonsFile, needle: string): boolean {
+  return [displayWord(file.word), file.speaker, file.title]
+    .some((value) => (value ?? "").toLowerCase().includes(needle));
+}
+
 const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
   files,
   loading,
@@ -36,6 +46,13 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
   onSelect,
   onRetry,
 }) => {
+  const [filter, setFilter] = useState("");
+  const needle = filter.trim().toLowerCase();
+  const visibleFiles = useMemo(
+    () => (needle ? files.filter((file) => matchesFilter(file, needle)) : files),
+    [files, needle],
+  );
+
   return (
     <Box>
       {loading && (
@@ -66,8 +83,38 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
       )}
 
       {files.length > 0 && (
+        <TextField
+          label="Filter files"
+          placeholder="Word, speaker, or file name"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+          fullWidth
+          size="small"
+          sx={{ mb: 1, backgroundColor: "#fff" }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <FilterListIcon fontSize="small" />
+              </InputAdornment>
+            ),
+            endAdornment: filter ? (
+              <InputAdornment position="end">
+                <IconButton size="small" aria-label="Clear filter" onClick={() => setFilter("")}>
+                  <ClearIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ) : undefined,
+          }}
+        />
+      )}
+
+      {files.length > 0 && visibleFiles.length === 0 && (
+        <Alert severity="info">No files match “{filter.trim()}”.</Alert>
+      )}
+
+      {visibleFiles.length > 0 && (
         <List aria-label="Pronunciation files">
-          {files.map((file, index) => {
+          {visibleFiles.map((file, index) => {
             const word = displayWord(file.word) || "Word not parsed";
             const speaker = file.speaker || "Unknown speaker";
             return (
