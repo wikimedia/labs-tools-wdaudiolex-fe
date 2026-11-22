@@ -355,6 +355,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
             const formId = candidate.form_id;
             const primary = candidate.form_representation || candidate.lemma || "Unlabeled form";
             const language = lemmaLanguageLabel(candidate, languageLabel, langQid);
+            const features = candidate.grammatical_features ?? [];
             return (
               <ListItemButton
                 key={candidateKey(candidate, index)}
@@ -407,6 +408,20 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
                           </Link>
                         ) : "No form id"}
                         {candidate.already_has_audio ? " · already has audio" : ""}
+                        {features.length > 0 && " · "}
+                        {features.map((qid, featureIndex) => (
+                          <React.Fragment key={qid}>
+                            {featureIndex > 0 && ", "}
+                            <Link
+                              href={wikidataFormUrl(qid)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              {qid}
+                            </Link>
+                          </React.Fragment>
+                        ))}
                       </Typography>
                     </>
                   }
