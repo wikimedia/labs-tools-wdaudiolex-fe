@@ -289,6 +289,13 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
     }
   }, [isPlaying]);
 
+  const handlePlayerKeyDown = useCallback((event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      togglePlay();
+    }
+  }, [togglePlay]);
+
   const toggleMute = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.muted = !isMuted;
@@ -409,8 +416,16 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
 
   if (compact) {
     return (
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <IconButton onClick={togglePlay} size="small" aria-label={isPlaying ? "Pause" : "Play"}>
+      <Box
+        onKeyDown={handlePlayerKeyDown}
+        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+      >
+        <IconButton
+          onClick={togglePlay}
+          size="small"
+          aria-label={isPlaying ? "Pause" : "Play"}
+          aria-pressed={isPlaying}
+        >
           {isPlaying ? <Pause /> : <PlayArrow />}
         </IconButton>
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -435,7 +450,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
   }
 
   return (
-    <Paper elevation={2} sx={{ p: 2, mb: 3 }}>
+    <Paper elevation={2} onKeyDown={handlePlayerKeyDown} sx={{ p: 2, mb: 3 }}>
       <Typography variant="subtitle1" gutterBottom>
         {title}
       </Typography>
@@ -450,7 +465,12 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-        <IconButton onClick={togglePlay} size="small">
+        <IconButton
+          onClick={togglePlay}
+          size="small"
+          aria-label={isPlaying ? "Pause" : "Play"}
+          aria-pressed={isPlaying}
+        >
           {isPlaying ? <Pause /> : <PlayArrow />}
         </IconButton>
 
@@ -484,7 +504,12 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
 
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <IconButton onClick={toggleMute} size="small">
+          <IconButton
+            onClick={toggleMute}
+            size="small"
+            aria-label={isMuted ? "Unmute" : "Mute"}
+            aria-pressed={isMuted}
+          >
             {isMuted ? <VolumeOff /> : <VolumeUp />}
           </IconButton>
 
