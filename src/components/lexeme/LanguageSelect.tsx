@@ -6,7 +6,10 @@ import type { Language } from "../../services/types";
 
 const filterLanguages = createFilterOptions<Language>({
   limit: 40,
-  stringify: (language) => language.label,
+  stringify: (language) =>
+    [language.label, language.iso, language.iso3, language.qid]
+      .filter(Boolean)
+      .join(" "),
 });
 
 interface LanguageSelectProps {
