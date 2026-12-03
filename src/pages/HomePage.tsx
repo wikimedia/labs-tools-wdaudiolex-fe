@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, CircularProgress, Paper, Typography } from "@mui/material";
 
 import { readPendingMatch } from "../auth/pendingMatch";
 import FileMatchPanel from "../components/lexeme/FileMatchPanel";
 import LanguageSelect, { languageCode } from "../components/lexeme/LanguageSelect";
 import PronunciationFileList from "../components/lexeme/PronunciationFileList";
+import Pagination from "../components/Pagination/Pagination";
 import { apiErrorMessage, getCommonsFiles, getLanguages } from "../services/api";
 import type { CommonsFile, Language } from "../services/types";
 import { readLastLanguage, saveLastLanguage } from "../utils/Language";
@@ -23,7 +24,10 @@ const HomePage: React.FC = () => {
   const [filesError, setFilesError] = useState<string | null>(null);
   const [filesCanRetry, setFilesCanRetry] = useState(false);
   const [fileAttempt, setFileAttempt] = useState(0);
-  const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(1);
+  const pageTokensRef = useRef<(string | undefined)[]>([undefined]);
+  const [selectedFile, setSelectedFile] = useState<CommonsFile | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -41,7 +45,7 @@ const HomePage: React.FC = () => {
           const match = rows.find((language) => languageCode(language) === pending.lang);
           if (match) {
             setSelectedLanguage(match);
-            setSelectedTitle(pending.file.title);
+            setSelectedFile(pending.file);
             return;
           }
         }
@@ -75,7 +79,10 @@ const HomePage: React.FC = () => {
       setFilesLoading(false);
       setFilesError(null);
       setFilesCanRetry(false);
-      setSelectedTitle(null);
+      setSelectedFile(null);
+      pageTokensRef.current = [undefined];
+      setPage(1);
+      setPageCount(1);
       return;
     }
 
@@ -85,7 +92,10 @@ const HomePage: React.FC = () => {
       setFilesLoading(false);
       setFilesCanRetry(false);
       setFilesError("This language has no code the API can use.");
-      setSelectedTitle(null);
+      setSelectedFile(null);
+      pageTokensRef.current = [undefined];
+      setPage(1);
+      setPageCount(1);
       return;
     }
 
@@ -93,15 +103,21 @@ const HomePage: React.FC = () => {
     setFiles([]);
     setFilesLoading(true);
     setFilesError(null);
-    const pending = readPendingMatch();
-    setSelectedTitle(pending && pending.lang === lang ? pending.file.title : null);
     setFilesCanRetry(false);
-    setSelectedTitle(null);
 
-    getCommonsFiles({ lang, limit: FILE_PAGE_SIZE })
+    const continueToken = pageTokensRef.current[page - 1];
+
+    getCommonsFiles({ lang, limit: FILE_PAGE_SIZE, continueToken })
       .then((response) => {
         if (!cancelled) {
           setFiles(response.files ?? []);
+          const nextToken = response.continue?.trim() ? response.continue : null;
+          if (nextToken) {
+            pageTokensRef.current[page] = nextToken;
+          } else {
+            pageTokensRef.current = pageTokensRef.current.slice(0, page);
+          }
+          setPageCount(pageTokensRef.current.length);
         }
       })
       .catch((error: unknown) => {
@@ -120,18 +136,9 @@ const HomePage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [selectedLanguage, fileAttempt]);
+  }, [selectedLanguage, page, fileAttempt]);
 
   const selectedLang = selectedLanguage ? languageCode(selectedLanguage) : "";
-  const pendingMatch = readPendingMatch();
-  const selectedFile = files.find((file) => file.title === selectedTitle)
-    ?? (
-      pendingMatch
-      && selectedTitle === pendingMatch.file.title
-      && selectedLang === pendingMatch.lang
-        ? pendingMatch.file
-        : null
-    );
 
   return (
     <Box>
@@ -152,6 +159,10 @@ const HomePage: React.FC = () => {
           onChange={(next) => {
             setSelectedLanguage(next);
             saveLastLanguage(next ? languageCode(next) : null);
+            pageTokensRef.current = [undefined];
+            setPage(1);
+            setPageCount(1);
+            setSelectedFile(null);
           }}
         />
       </Box>
@@ -220,10 +231,17 @@ const HomePage: React.FC = () => {
                 files={files}
                 loading={filesLoading}
                 error={filesError}
-                selectedTitle={selectedTitle}
-                onSelect={(file: CommonsFile) => setSelectedTitle(file.title)}
+                selectedTitle={selectedFile?.title ?? null}
+                onSelect={(file: CommonsFile) => setSelectedFile(file)}
                 {...(filesCanRetry ? { onRetry: () => setFileAttempt((attempt) => attempt + 1) } : {})}
               />
+              {!filesError && pageCount > 1 && (
+                <Pagination
+                  pageCount={pageCount}
+                  page={page}
+                  onPageChange={({ selected }) => setPage(selected + 1)}
+                />
+              )}
             </Box>
           </Box>
 
