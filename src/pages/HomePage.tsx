@@ -195,11 +195,11 @@ const HomePage: React.FC = () => {
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 2fr) minmax(0, 3fr)" },
-            gap: 4,
+            gap: { xs: 2, md: 4 },
             alignItems: "start",
           }}
         >
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <Typography variant="h6" component="h2" gutterBottom sx={{ color: "#222" }}>
               {selectedLanguage.label}
             </Typography>
@@ -208,11 +208,11 @@ const HomePage: React.FC = () => {
             </Typography>
             <Box
               sx={{
-                p: 2,
+                p: { xs: 1.5, sm: 2 },
                 borderRadius: 1,
                 backgroundColor: "#f8f9fa",
                 border: "1px solid #a2a9b1",
-                maxHeight: { md: "70vh" },
+                maxHeight: { xs: "45vh", md: "70vh" },
                 overflow: "auto",
               }}
             >
@@ -227,7 +227,7 @@ const HomePage: React.FC = () => {
             </Box>
           </Box>
 
-          <Box sx={{ position: { md: "sticky" }, top: { md: 16 } }}>
+          <Box sx={{ minWidth: 0, position: { md: "sticky" }, top: { md: 16 } }}>
             {selectedFile && selectedLang ? (
               <FileMatchPanel
                 file={selectedFile}

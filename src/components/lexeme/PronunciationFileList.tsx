@@ -77,6 +77,7 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
                 onClick={() => onSelect(file)}
               >
                 <ListItemText
+                  sx={{ minWidth: 0 }}
                   primary={word}
                   secondary={
                     <>
@@ -86,6 +87,7 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(event) => event.stopPropagation()}
+                        sx={{ overflowWrap: "anywhere" }}
                       >
                         {file.title}
                       </Link>

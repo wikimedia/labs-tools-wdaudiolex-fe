@@ -251,7 +251,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
         <Typography variant="h6" component="h2" sx={{ color: "#222", lineHeight: 1.2 }}>
           {shownWord}
         </Typography>
-        <Typography variant="body2" sx={{ color: "#72777d", mb: 1.5 }}>
+        <Typography variant="body2" sx={{ color: "#72777d", mb: 1.5, overflowWrap: "anywhere" }}>
           {file.speaker || "Unknown speaker"} ·{" "}
           <Link
             href={commonsFileUrl(file.title)}
@@ -278,7 +278,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
       <Typography variant="subtitle2" component="h3" sx={{ mb: 1, color: "#222" }}>
         Search Wikidata
       </Typography>
-      <Box sx={{ display: "flex", gap: 1, alignItems: "center", mb: 1 }}>
+      <Box sx={{ display: "flex", gap: 1, alignItems: "center", mb: 1, flexWrap: "wrap" }}>
         <TextField
           placeholder="Type a word, then search"
           value={query}
@@ -286,6 +286,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
           size="small"
           hiddenLabel
           aria-label="Search Wikidata"
+          sx={{ minWidth: 0, flex: "1 1 180px" }}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
@@ -363,8 +364,9 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
                 sx={{ alignItems: "flex-start", border: "1px solid #eaecf0", borderRadius: 1, mb: 1 }}
               >
                 <ListItemText
+                  sx={{ minWidth: 0, overflowWrap: "anywhere" }}
                   primary={
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
                       <span>{primary}</span>
                       {candidate.confidence && (
                         <Chip
@@ -419,6 +421,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
         variant="contained"
         onClick={handleMatch}
         disabled={!selected?.form_id || searching}
+        sx={{ width: { xs: "100%", sm: "auto" } }}
       >
         Match audio
       </Button>
