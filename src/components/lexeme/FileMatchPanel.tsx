@@ -85,6 +85,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
   const [loginLoading, setLoginLoading] = useState(false);
 
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [varietyQid, setVarietyQid] = useState("");
   const [posting, setPosting] = useState(false);
   const [postError, setPostError] = useState<string | null>(null);
   const [postSuccess, setPostSuccess] = useState<string | null>(null);
@@ -174,6 +175,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
       return;
     }
     setPostError(null);
+    setVarietyQid("");
     if (!readToken()) {
       setLoginError(null);
       setLoginOpen(true);
@@ -224,15 +226,18 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
     }
     setPosting(true);
     setPostError(null);
+    const trimmedVariety = varietyQid.trim();
     addPronunciation({
       formid: selected.form_id,
       filename: file.title,
       lang_wdqid: langQid,
+      ...(trimmedVariety ? { variety_qid: trimmedVariety } : {}),
     })
       .then((result) => {
         clearPendingMatch();
         resumedConfirm.current = false;
         setPostSuccess(`Added pronunciation on ${result.form_id}.`);
+        setVarietyQid("");
         setConfirmOpen(false);
       })
       .catch((error: unknown) => {
@@ -500,6 +505,16 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
             </Typography>
             {langQid || "missing QID"}
           </Typography>
+          <TextField
+            label="Variety QID (optional)"
+            placeholder="e.g. Q1860"
+            value={varietyQid}
+            onChange={(event) => setVarietyQid(event.target.value)}
+            disabled={posting}
+            fullWidth
+            size="small"
+            sx={{ mt: 2 }}
+          />
           <LicenceNotice />
           {postError && (
             <Alert severity="error" sx={{ mt: 2 }}>
