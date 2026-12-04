@@ -25,6 +25,7 @@ import { clearPendingMatch, readPendingMatch, savePendingMatch } from "../../aut
 import { readToken } from "../../auth/session";
 import AudioPlayer from "../audio/AudioPlayer";
 import LicenceNotice from "../licence-notice";
+import Pagination from "../Pagination/Pagination";
 import {
   addPronunciation,
   apiErrorMessage,
@@ -79,6 +80,8 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
   const [selectedFormId, setSelectedFormId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(1);
 
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -94,26 +97,36 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
   const selected = candidates.find((candidate) => candidate.form_id === selectedFormId) ?? null;
   const searchSeq = useRef(0);
   const resumedConfirm = useRef(false);
+  const pageTokensRef = useRef<(string | undefined)[]>([undefined]);
+  const activeWordRef = useRef(parsedWord);
 
-  const runSearch = useCallback((word: string) => {
+  const runSearch = useCallback((word: string, targetPage = 1) => {
     const trimmed = word.trim();
     const seq = searchSeq.current + 1;
     searchSeq.current = seq;
     setSelectedFormId(null);
     setPostSuccess(null);
     setCandidates([]);
+    if (targetPage === 1) {
+      pageTokensRef.current = [undefined];
+      setPage(1);
+      setPageCount(1);
+    }
     if (!trimmed) {
       setSearchError("Enter a word to search Wikidata.");
       setSearching(false);
       return;
     }
 
+    activeWordRef.current = trimmed;
+    const continueToken = pageTokensRef.current[targetPage - 1];
     setSearching(true);
     setSearchError(null);
     matchLexemes(lang, [{
       title: file.title,
       word: trimmed,
       url: file.url,
+      ...(continueToken ? { continue: continueToken } : {}),
     }])
       .then((response) => {
         if (searchSeq.current !== seq) {
@@ -126,6 +139,14 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
           return;
         }
         setCandidates(result?.candidates ?? []);
+        const nextToken = result?.continue?.trim() ? result.continue : null;
+        if (nextToken) {
+          pageTokensRef.current[targetPage] = nextToken;
+        } else {
+          pageTokensRef.current = pageTokensRef.current.slice(0, targetPage);
+        }
+        setPage(targetPage);
+        setPageCount(pageTokensRef.current.length);
       })
       .catch((error: unknown) => {
         if (searchSeq.current !== seq) {
@@ -435,6 +456,16 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
             );
           })}
         </List>
+      )}
+
+      {!searchError && pageCount > 1 && (
+        <Pagination
+          pageCount={pageCount}
+          page={page}
+          onPageChange={({ selected }) => {
+            runSearch(activeWordRef.current, selected + 1);
+          }}
+        />
       )}
 
       <Button

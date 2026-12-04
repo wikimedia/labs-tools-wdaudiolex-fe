@@ -26,6 +26,7 @@ export interface MatchFileInput {
   title?: string;
   word?: string | null;
   url?: string | null;
+  continue?: string;
 }
 
 export interface FormCandidate {
@@ -47,6 +48,7 @@ export interface MatchFileResult {
   word: string | null;
   url: string | null;
   candidates: FormCandidate[];
+  continue?: string | null;
   error?: string;
 }
 
