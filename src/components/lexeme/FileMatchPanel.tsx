@@ -306,7 +306,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
       </Typography>
       <Box sx={{ display: "flex", gap: 1, alignItems: "center", mb: 1, flexWrap: "wrap" }}>
         <TextField
-          placeholder="Type a word, then search"
+          placeholder="Type a word (vowel/forms, optional), then search"
           value={query}
           fullWidth
           size="small"
