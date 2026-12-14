@@ -184,6 +184,22 @@ WDAudioLex integrates with Wikimedia OAuth 1.0a for user authentication:
 - **HelpPage** (`/help`): Documentation and guidance for contributors.
 - **OAuthCallbackPage** (`/oauth-callback`): Handles the Wikimedia OAuth redirect and session exchange.
 
+### Linting and Build Checks
+
+Run the following commands from the frontend repository root (`wdaudiolex-fe/`):
+
+**Run the linter:**
+
+```bash
+npm run lint
+```
+
+**Build the frontend:**
+
+```bash
+npm run build
+```
+
 ### Working with Audio
 
 The project includes an audio player with format fallbacks and playback speed options. When handling audio recordings:
