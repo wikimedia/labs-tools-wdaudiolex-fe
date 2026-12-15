@@ -199,6 +199,19 @@ npm run lint
 ```bash
 npm run build
 ```
+### Testing
+
+Run one frontend test from the frontend repository root:
+
+```bash
+npm run jest -- src/components/lexeme/__tests__/PronunciationFileList.test.jsx
+```
+
+Run one backend test from the backend repository root (`wdaudiolex-be/`):
+
+```bash
+pytest tests/test_health.py
+```
 
 ### Working with Audio
 
