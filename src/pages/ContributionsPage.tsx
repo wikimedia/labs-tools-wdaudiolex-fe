@@ -223,12 +223,13 @@ const ContributionsPage: React.FC = () => {
       )}
 
       {username && !loading && !error && rows.length === 0 && (
-        <Paper variant="outlined" sx={{ p: 3, backgroundColor: "#f8f9fa", borderColor: "#a2a9b1" }}>
-          <Typography sx={{ color: "#72777d" }}>
-            There are no matches yet.
-          </Typography>
-        </Paper>
-      )}
+       <Paper variant="outlined" sx={{ p: 3, backgroundColor: "#f8f9fa", borderColor: "#a2a9b1" }}>
+        <Typography sx={{ color: "#72777d" }}>
+          You haven't matched a recording yet. Go to{" "}
+         <Link href="/">Home</Link> to get started.
+      </Typography>
+    </Paper>
+  )}
 
       {username && !loading && !error && rows.length > 0 && (
         <TableContainer component={Paper} variant="outlined">
