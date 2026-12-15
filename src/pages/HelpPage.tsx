@@ -33,6 +33,9 @@ const HelpPage: React.FC = () => {
           You can use it to add pronunciation audio statements (P443) to lexemes, improving the linguistic data available on Wikidata.
         </Typography>
         <Typography variant="body1" paragraph>
+          The counts show how many forms in the selected language have pronunciation audio and how many do not.
+        </Typography>
+        <Typography variant="body1" paragraph>
           Follow these steps to contribute:
         </Typography>
         <ol>
