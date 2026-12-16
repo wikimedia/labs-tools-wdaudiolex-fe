@@ -6,10 +6,6 @@ import {
   Button,
   Chip,
   CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   InputAdornment,
   Link,
   List,
@@ -19,6 +15,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+
+import { CdxDialog } from "../codex/CdxDialog";
 
 import { redirectToWikimediaLogin } from "../../auth/login";
 import { clearPendingMatch, readPendingMatch, savePendingMatch } from "../../auth/pendingMatch";
@@ -499,69 +497,73 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
         </DialogActions>
       </Dialog>
 
-      <Dialog open={confirmOpen} onClose={dismissConfirm} aria-labelledby="match-confirm-dialog-title">
-        <DialogTitle id="match-confirm-dialog-title">Match this recording</DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" sx={{ mb: 1 }}>
-            <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
-              Form:
-            </Typography>
-            {selected?.form_id ? (
-              <Link
-                href={wikidataFormUrl(selected.form_id)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {selected.form_id}
-              </Link>
-            ) : (
-              "none"
-            )}
+      <CdxDialog
+        open={confirmOpen}
+        onClose={dismissConfirm}
+        title="Match this recording"
+        primaryAction={{
+          label: posting ? "Saving…" : "Match audio",
+          actionType: "progressive",
+          onClick: handleConfirm,
+          disabled: posting || !langQid,
+        }}
+        defaultAction={{
+          label: "Cancel",
+          onClick: dismissConfirm,
+          disabled: posting,
+        }}
+      >
+        <Typography variant="body2" sx={{ mb: 1 }}>
+          <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
+            Form:
           </Typography>
-          <Typography variant="body2" sx={{ mb: 1 }}>
-            <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
-              File:
-            </Typography>
+          {selected?.form_id ? (
             <Link
-              href={commonsFileUrl(file.title)}
+              href={wikidataFormUrl(selected.form_id)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {file.title}
+              {selected.form_id}
             </Link>
-          </Typography>
-          <Typography variant="body2">
-            <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
-              Language:
-            </Typography>
-            {langQid || "missing QID"}
-          </Typography>
-          <TextField
-            label="Variety QID (optional)"
-            placeholder="e.g. Q1860"
-            value={varietyQid}
-            onChange={(event) => setVarietyQid(event.target.value)}
-            disabled={posting}
-            fullWidth
-            size="small"
-            sx={{ mt: 2 }}
-          />
-          <LicenceNotice />
-          {postError && (
-            <Alert severity="error" sx={{ mt: 2 }}>
-              {postError}
-            </Alert>
+          ) : (
+            "none"
           )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={dismissConfirm} disabled={posting} autoFocus>
-            Cancel
-          </Button>
-          <Button variant="contained" onClick={handleConfirm} disabled={posting || !langQid}>
-            {posting ? "Saving…" : "Match audio"}
-          </Button>
-        </DialogActions>
-      </Dialog>
+        </Typography>
+        <Typography variant="body2" sx={{ mb: 1 }}>
+          <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
+            File:
+          </Typography>
+          <Link
+            href={commonsFileUrl(file.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {file.title}
+          </Link>
+        </Typography>
+        <Typography variant="body2">
+          <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
+            Language:
+          </Typography>
+          {langQid || "missing QID"}
+        </Typography>
+        <TextField
+          label="Variety QID (optional)"
+          placeholder="e.g. Q1860"
+          value={varietyQid}
+          onChange={(event) => setVarietyQid(event.target.value)}
+          disabled={posting}
+          fullWidth
+          size="small"
+          sx={{ mt: 2 }}
+        />
+        <LicenceNotice />
+        {postError && (
+          <Alert severity="error" sx={{ mt: 2 }}>
+            {postError}
+          </Alert>
+        )}
+      </CdxDialog>
     </Box>
   );
 };

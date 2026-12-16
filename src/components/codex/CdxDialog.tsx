@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Dialog as CdxDialogBase } from "@wikimedia/codex";
+import { CdxDialog as CdxDialogBase } from "@wikimedia/codex";
 
 interface CdxDialogAction {
   label: string;
