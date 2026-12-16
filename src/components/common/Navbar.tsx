@@ -43,14 +43,17 @@ const Navbar: React.FC = () => {
           maxWidth: "80rem",
           mx: "auto",
           px: { xs: 2, sm: 3, lg: 4 },
+          flexWrap: "wrap",
+          gap: { xs: 1, sm: 0 },
+          py: { xs: 1.5, sm: 0 },
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexGrow: 1 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexGrow: 1, minWidth: 0, flexBasis: { xs: "100%", sm: "auto" }, justifyContent: { xs: "center", sm: "flex-start" }, mb: { xs: 1, sm: 0 } }}>
           <Box
             component="img"
             src="/logo.jpg"
             alt="WDAudioLex"
-            sx={{ width: 48, height: 48, borderRadius: 1, display: "block" }}
+            sx={{ width: 48, height: 48, borderRadius: 1, display: "block", flexShrink: 0 }}
           />
           <Typography
             component="span"
@@ -65,14 +68,16 @@ const Navbar: React.FC = () => {
             sx={{ 
               fontFamily: "\"Libertinus Serif\", \"Linux Libertine\", \"Georgia\", \"Times\", serif",
               fontWeight: "normal",
-              flexGrow: 1 
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             Audio Lexeme Matching
           </Typography>
         </Box>
         
-        <Box sx={{ display: "flex", gap: 1 }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, justifyContent: { xs: "center", sm: "flex-end" }, flexBasis: { xs: "100%", sm: "auto" } }}>
           <Button 
             color="inherit" 
             component={Link} 
