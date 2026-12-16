@@ -1,37 +1,40 @@
 import React from "react";
-import { Icon, type Icon as IconType } from "@wikimedia/codex-icons";
+import { type Icon as CxIcon, type Icon as CxIconType } from "@wikimedia/codex-icons";
 
 type CdxIconProps =
   | {
-      icon: IconType;
+      icon: CxIcon;
       label: string;
       decorative?: false;
       className?: string;
     }
   | {
-      icon: IconType;
+      icon: CxIconType;
       label?: never;
       decorative: true;
       className?: string;
     };
 
-function resolveIcon(icon: IconType): string {
+function resolveIcon(icon: CxIcon): { html?: string; path?: string } {
   if (typeof icon === "string") {
-    return icon;
+    return { html: icon };
   }
   if ("path" in icon && typeof icon.path === "string") {
-    return icon.path;
+    return { path: icon.path };
   }
-  if ("langCodeMap" in icon && typeof icon.langCodeMap === "object") {
-    const first = Object.values(icon.langCodeMap)[0];
-    return typeof first === "string" ? first : "";
+  if ("langCodeMap" in icon) {
+    const chosen = icon.langCodeMap[Object.keys(icon.langCodeMap)[0] ?? ""] ?? icon.default;
+    return resolveIcon(chosen);
   }
-  return "";
+  if ("ltr" in icon) {
+    return resolveIcon(icon.ltr);
+  }
+  return {};
 }
 
 export const CdxIcon: React.FC<CdxIconProps> = (props) => {
   const { icon, className = "" } = props;
-  const path = resolveIcon(icon);
+  const content = resolveIcon(icon);
 
   return (
     <span className={`cdx-icon ${className}`.trim()}>
@@ -40,11 +43,16 @@ export const CdxIcon: React.FC<CdxIconProps> = (props) => {
         width="20"
         height="20"
         viewBox="0 0 20 20"
+        fill="currentColor"
         aria-hidden={props.decorative ? "true" : undefined}
         aria-label={!props.decorative ? props.label : undefined}
         role={!props.decorative ? "img" : undefined}
       >
-        <path d={path} />
+        {content.html ? (
+          <g dangerouslySetInnerHTML={{ __html: content.html }} />
+        ) : (
+          <path d={content.path ?? ""} />
+        )}
       </svg>
     </span>
   );

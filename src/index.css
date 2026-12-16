@@ -3,6 +3,122 @@
 
 body {
   font-family: sans-serif;
+  color: var(--color-base, #202122);
+  background: var(--background-color-base, #fff);
+}
+
+.cdx-navbar {
+  background: var(--background-color-base, #fff);
+  border-bottom: 1px solid var(--border-color-subtle, #c8ccd1);
+}
+
+.cdx-navbar__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  min-height: 4rem;
+  box-sizing: border-box;
+}
+
+.cdx-navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cdx-navbar__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: var(--border-radius-base, 2px);
+  object-fit: cover;
+}
+
+.cdx-navbar__divider {
+  width: 1px;
+  height: 1.5rem;
+  flex-shrink: 0;
+  background: var(--border-color-subtle, #c8ccd1);
+}
+
+.cdx-navbar__title {
+  margin: 0;
+  color: var(--color-base, #202122);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cdx-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.cdx-navbar__actions > .cdx-button,
+.cdx-navbar__actions .wdaudiolex-account .cdx-button {
+  border-color: transparent;
+  background-color: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cdx-navbar__actions > .cdx-button {
+  color: var(--color-progressive, #36c);
+}
+
+.cdx-navbar__actions > .cdx-button:hover {
+  color: var(--color-progressive--hover, #3056a9);
+  background-color: var(--background-color-progressive-subtle, #f1f4fd);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cdx-navbar__actions > .cdx-button.is-current {
+  color: var(--color-progressive, #36c);
+  background-color: transparent;
+  box-shadow: inset 0 -2px 0 var(--color-progressive, #36c);
+  text-decoration: none;
+}
+
+.cdx-navbar__actions .wdaudiolex-account .cdx-button {
+  color: var(--color-base, #202122);
+}
+
+.cdx-navbar__actions .wdaudiolex-account .cdx-button:hover {
+  background-color: var(--background-color-interactive-subtle--hover, #eaecf0);
+}
+
+.cdx-navbar__actions .wdaudiolex-account .cdx-button:not(.cdx-button--weight-quiet) {
+  color: var(--color-progressive, #36c);
+  border-color: var(--border-color-progressive, #6485d1);
+  background-color: transparent;
+}
+
+.cdx-navbar__actions .wdaudiolex-account .cdx-button:not(.cdx-button--weight-quiet):hover {
+  color: var(--color-progressive--hover, #3056a9);
+  border-color: var(--color-progressive--hover, #3056a9);
+  background-color: var(--background-color-progressive-subtle, #f1f4fd);
+}
+
+@media (max-width: 720px) {
+  .cdx-navbar__toolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cdx-navbar__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
 }
 
 .wdaudiolex-account {

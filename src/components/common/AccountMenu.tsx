@@ -2,7 +2,6 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { Icon, SimpleIcon } from "@wikimedia/codex-icons";
 import { cdxIconExpand, cdxIconUserAvatar } from "@wikimedia/codex-icons";
-import "@wikimedia/codex-design-tokens/theme-wikimedia-ui.css";
 import "@wikimedia/codex/dist/codex.style.css";
 
 import { clearSession, readSession, saveRequestToken, type StoredSession } from "../../auth/session";
