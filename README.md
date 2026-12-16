@@ -8,6 +8,11 @@
 
 A tool for matching audio files from Wikimedia Commons with lexemes on Wikidata and adding pronunciation statements.
 
+## What WDAudioLex Does Not Do
+1. It does not record audio in the browser.
+2. It does not create new Wikidata lexemes.
+3. It does not edit a form other than the one explicitly selected and confirmed by the user.
+
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
