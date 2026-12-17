@@ -35,6 +35,13 @@ const PrivacyPage: React.FC = () => {
           Wikidata edits are public and are associated with that account.
         </Typography>
 
+        <Typography variant="body1" paragraph>
+          When you save a match, WDAudioLex stores a contribution record containing
+          your username, the form ID, the language code, the audio filename, and
+          the date and time of the contribution. It stores this information as
+          contribution metadata, not the actual audio file.
+        </Typography>
+        
         <Typography variant="h5" component="h2" gutterBottom sx={{ mt: 3 }}>
           Logging out
         </Typography>
