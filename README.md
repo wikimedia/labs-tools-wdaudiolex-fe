@@ -151,14 +151,16 @@ The frontend uses Vite environment variables prefixed with `VITE_`.
 - **Purpose**: Defines the base URL for the WDAudioLex backend API.
 - **Default**: If unset, defaults to `http://localhost:5000/api` in `src/services/api.ts`.
 - **Usage**:
-  - For local backend development:
+  - **For local backend development:**
     ```bash
     VITE_API_BASE_URL=http://localhost:5000/api
     ```
-  - For development against the Toolforge staging/production API:
+  - **For the live Toolforge API:**
     ```bash
     VITE_API_BASE_URL=https://wdaudiolex-api.toolforge.org/api
     ```
+
+The live URL must be explicitly set using `VITE_API_BASE_URL`; it is not the default fallback.
 
 Set this variable in `.env.local` at the root of the project.
 
