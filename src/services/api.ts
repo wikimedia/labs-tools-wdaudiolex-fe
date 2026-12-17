@@ -64,14 +64,22 @@ export async function getCommonsFiles(params: {
   limit?: number;
   continueToken?: string;
   speaker?: string;
+  category?: string | null; 
 }): Promise<CommonsFilesResponse> {
+   const queryParams: Record<string, string | number | undefined> = {
+    lang: params.lang,
+    limit: params.limit ?? 20,
+    continue: params.continueToken,
+    speaker: params.speaker,
+  };
+
+  const trimmedCategory = params.category?.trim();
+  if (trimmedCategory) {
+    queryParams.category = trimmedCategory;
+  }
+
   const { data } = await apiClient.get<CommonsFilesResponse>("/commons/files", {
-    params: {
-      lang: params.lang,
-      limit: params.limit ?? 20,
-      continue: params.continueToken,
-      speaker: params.speaker,
-    },
+    params: queryParams
   });
   return data;
 }

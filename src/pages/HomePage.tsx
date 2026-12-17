@@ -1,12 +1,26 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Alert, Box, Button, CircularProgress, Paper, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Paper,
+  Typography,
+} from "@mui/material";
 
 import { readPendingMatch } from "../auth/pendingMatch";
 import FileMatchPanel from "../components/lexeme/FileMatchPanel";
-import LanguageSelect, { languageCode } from "../components/lexeme/LanguageSelect";
+import LanguageSelect, {
+  languageCode,
+} from "../components/lexeme/LanguageSelect";
 import PronunciationFileList from "../components/lexeme/PronunciationFileList";
 import Pagination from "../components/Pagination/Pagination";
-import { apiErrorMessage, getCommonsFiles, getLanguages } from "../services/api";
+import CategoryFilter from "../components/lexeme/CategoryFilter";
+import {
+  apiErrorMessage,
+  getCommonsFiles,
+  getLanguages,
+} from "../services/api";
 import type { CommonsFile, Language } from "../services/types";
 import { readLastLanguage, saveLastLanguage } from "../utils/Language";
 
@@ -18,7 +32,9 @@ const HomePage: React.FC = () => {
   const [languagesError, setLanguagesError] = useState<string | null>(null);
   const [languageAttempt, setLanguageAttempt] = useState(0);
 
-  const [selectedLanguage, setSelectedLanguage] = useState<Language | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<Language | null>(
+    null,
+  );
   const [files, setFiles] = useState<CommonsFile[]>([]);
   const [filesLoading, setFilesLoading] = useState(false);
   const [filesError, setFilesError] = useState<string | null>(null);
@@ -28,6 +44,8 @@ const HomePage: React.FC = () => {
   const [pageCount, setPageCount] = useState(1);
   const pageTokensRef = useRef<(string | undefined)[]>([undefined]);
   const [selectedFile, setSelectedFile] = useState<CommonsFile | null>(null);
+
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,7 +60,9 @@ const HomePage: React.FC = () => {
         setLanguages(rows);
         const pending = readPendingMatch();
         if (pending) {
-          const match = rows.find((language) => languageCode(language) === pending.lang);
+          const match = rows.find(
+            (language) => languageCode(language) === pending.lang,
+          );
           if (match) {
             setSelectedLanguage(match);
             setSelectedFile(pending.file);
@@ -51,7 +71,9 @@ const HomePage: React.FC = () => {
         }
         const lastLangCode = readLastLanguage();
         if (lastLangCode) {
-          const match = rows.find((language) => languageCode(language) === lastLangCode);
+          const match = rows.find(
+            (language) => languageCode(language) === lastLangCode,
+          );
           if (match) {
             setSelectedLanguage(match);
           }
@@ -107,11 +129,18 @@ const HomePage: React.FC = () => {
 
     const continueToken = pageTokensRef.current[page - 1];
 
-    getCommonsFiles({ lang, limit: FILE_PAGE_SIZE, continueToken })
+    getCommonsFiles({
+      lang,
+      limit: FILE_PAGE_SIZE,
+      ...(continueToken ? { continueToken } : {}),
+      ...(selectedCategory ? { category: selectedCategory } : {}),
+    })
       .then((response) => {
         if (!cancelled) {
           setFiles(response.files ?? []);
-          const nextToken = response.continue?.trim() ? response.continue : null;
+          const nextToken = response.continue?.trim()
+            ? response.continue
+            : null;
           if (nextToken) {
             pageTokensRef.current[page] = nextToken;
           } else {
@@ -136,18 +165,23 @@ const HomePage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [selectedLanguage, page, fileAttempt]);
+  }, [selectedLanguage, selectedCategory, page, fileAttempt]);
 
   const selectedLang = selectedLanguage ? languageCode(selectedLanguage) : "";
 
   return (
     <Box>
       <Box sx={{ mb: 2 }}>
-        <Typography variant="h5" component="h1" sx={{ fontWeight: 400, color: "#222" }}>
+        <Typography
+          variant="h5"
+          component="h1"
+          sx={{ fontWeight: 400, color: "#222" }}
+        >
           Match pronunciation files to Wikidata lexemes
         </Typography>
         <Typography variant="body2" sx={{ color: "#72777d" }}>
-          Choose a language and a recording. The player, search, and matches stay on the right.
+          Choose a language and a recording. The player, search, and matches
+          stay on the right.
         </Typography>
       </Box>
 
@@ -172,7 +206,11 @@ const HomePage: React.FC = () => {
           severity="error"
           sx={{ mb: 3 }}
           action={
-            <Button color="inherit" size="small" onClick={() => setLanguageAttempt((attempt) => attempt + 1)}>
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => setLanguageAttempt((attempt) => attempt + 1)}
+            >
               Try again
             </Button>
           }
@@ -190,7 +228,10 @@ const HomePage: React.FC = () => {
             borderColor: "#a2a9b1",
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }} role="status">
+          <Box
+            sx={{ display: "flex", alignItems: "center", gap: 1 }}
+            role="status"
+          >
             {languagesLoading && <CircularProgress size={22} />}
             <Typography color="text.secondary">
               {languagesLoading
@@ -205,18 +246,40 @@ const HomePage: React.FC = () => {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 2fr) minmax(0, 3fr)" },
+            gridTemplateColumns: {
+              xs: "1fr",
+              lg: "minmax(0, 2fr) minmax(0, 3fr)",
+            },
             gap: { xs: 2, md: 4 },
             alignItems: "start",
           }}
         >
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="h6" component="h2" gutterBottom sx={{ color: "#222" }}>
+            <Typography
+              variant="h6"
+              component="h2"
+              gutterBottom
+              sx={{ color: "#222" }}
+            >
               {selectedLanguage.label}
             </Typography>
             <Typography variant="body2" sx={{ color: "#72777d", mb: 2 }}>
-              {selectedLanguage.commons_category || "Lingua Libre pronunciation files"}
+              {selectedLanguage.commons_category ||
+                "Lingua Libre pronunciation files"}
             </Typography>
+            <Box sx={{ mb: 2 }}>
+              <CategoryFilter
+                disabled={filesLoading}
+                onCategoryChange={(nextCategory) => {
+                  setSelectedCategory(nextCategory);
+                  pageTokensRef.current = [undefined];
+                  setPage(1);
+                  setPageCount(1);
+                  setSelectedFile(null);
+                }}
+              />
+            </Box>
+
             <Box
               sx={{
                 p: { xs: 1.5, sm: 2 },
@@ -234,7 +297,9 @@ const HomePage: React.FC = () => {
                 error={filesError}
                 selectedTitle={selectedFile?.title ?? null}
                 onSelect={(file: CommonsFile) => setSelectedFile(file)}
-                {...(filesCanRetry ? { onRetry: () => setFileAttempt((attempt) => attempt + 1) } : {})}
+                {...(filesCanRetry
+                  ? { onRetry: () => setFileAttempt((attempt) => attempt + 1) }
+                  : {})}
               />
               {!filesError && pageCount > 1 && (
                 <Pagination
@@ -246,7 +311,9 @@ const HomePage: React.FC = () => {
             </Box>
           </Box>
 
-          <Box sx={{ minWidth: 0, position: { md: "sticky" }, top: { md: 16 } }}>
+          <Box
+            sx={{ minWidth: 0, position: { md: "sticky" }, top: { md: 16 } }}
+          >
             {selectedFile && selectedLang ? (
               <FileMatchPanel
                 file={selectedFile}
@@ -264,7 +331,8 @@ const HomePage: React.FC = () => {
                 }}
               >
                 <Typography sx={{ color: "#72777d" }}>
-                  Select a recording to open the player, search Wikidata, and match a lexeme form.
+                  Select a recording to open the player, search Wikidata, and
+                  match a lexeme form.
                 </Typography>
               </Paper>
             )}
