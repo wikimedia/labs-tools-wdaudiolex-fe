@@ -6,6 +6,10 @@ import {
   Button,
   Chip,
   CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   InputAdornment,
   Link,
   List,
@@ -472,7 +476,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
         disabled={!selected?.form_id || searching}
         sx={{ width: { xs: "100%", sm: "auto" } }}
       >
-        Match audio
+        {selected?.form_id ? `Match audio to ${selected.form_id}` : "Match audio"}
       </Button>
       </Paper>
 
