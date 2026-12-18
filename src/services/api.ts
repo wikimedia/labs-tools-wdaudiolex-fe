@@ -13,7 +13,8 @@ import type {
   MatchLexemesResponse,
 } from "./types";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -55,7 +56,9 @@ export async function getLanguages(): Promise<Language[]> {
 }
 
 export async function getLanguage(langCode: string): Promise<Language> {
-  const { data } = await apiClient.get<Language>(`/languages/${encodeURIComponent(langCode)}`);
+  const { data } = await apiClient.get<Language>(
+    `/languages/${encodeURIComponent(langCode)}`,
+  );
   return data;
 }
 
@@ -64,9 +67,9 @@ export async function getCommonsFiles(params: {
   limit?: number;
   continueToken?: string;
   speaker?: string;
-  category?: string | null; 
+  category?: string | null;
 }): Promise<CommonsFilesResponse> {
-   const queryParams: Record<string, string | number | undefined> = {
+  const queryParams: Record<string, string | number | undefined> = {
     lang: params.lang,
     limit: params.limit ?? 20,
     continue: params.continueToken,
@@ -79,13 +82,19 @@ export async function getCommonsFiles(params: {
   }
 
   const { data } = await apiClient.get<CommonsFilesResponse>("/commons/files", {
-    params: queryParams
+    params: queryParams,
   });
   return data;
 }
 
-export async function matchLexemes(lang: string, files: MatchFileInput[]): Promise<MatchLexemesResponse> {
-  const { data } = await apiClient.post<MatchLexemesResponse>("/match-lexemes", { lang, files });
+export async function matchLexemes(
+  lang: string,
+  files: MatchFileInput[],
+): Promise<MatchLexemesResponse> {
+  const { data } = await apiClient.post<MatchLexemesResponse>(
+    "/match-lexemes",
+    { lang, files },
+  );
   return data;
 }
 
@@ -94,7 +103,10 @@ export async function startLogin(): Promise<LoginStart> {
   return data;
 }
 
-export async function exchangeOAuth(requestToken: string, queryString: string): Promise<AuthSession> {
+export async function exchangeOAuth(
+  requestToken: string,
+  queryString: string,
+): Promise<AuthSession> {
   const { data } = await apiClient.post<AuthSession>("/oauth-callback", {
     request_token: requestToken,
     query_string: queryString,
@@ -106,15 +118,22 @@ export async function logout(token: string): Promise<void> {
   await apiClient.post("/auth/logout", { token });
 }
 
-export async function addPronunciation(body: AddPronunciationBody): Promise<AddPronunciationResult> {
-  const { data } = await apiClient.post<AddPronunciationResult>("/lexeme/audio/add", body);
+export async function addPronunciation(
+  body: AddPronunciationBody,
+): Promise<AddPronunciationResult> {
+  const { data } = await apiClient.post<AddPronunciationResult>(
+    "/lexeme/audio/add",
+    body,
+  );
   return data;
 }
 
-export async function getContributions(params: {
-  username?: string;
-  langCode?: string;
-} = {}): Promise<ContributionRecord[]> {
+export async function getContributions(
+  params: {
+    username?: string;
+    langCode?: string;
+  } = {},
+): Promise<ContributionRecord[]> {
   const { data } = await apiClient.get<ContributionRecord[]>("/contributions", {
     params: {
       username: params.username,
