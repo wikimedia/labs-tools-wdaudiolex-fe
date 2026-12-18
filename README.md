@@ -51,11 +51,16 @@ WDAudioLex is a web application that helps Wikimedia contributors match audio pr
 The primary workflow on the home page (`/`) consists of the following steps:
 
 1. **Select Language**: On page load, the frontend fetches supported languages from the backend (`GET /languages`). The user selects a language from the dropdown menu.
-2. **Browse Audio Files**: Once a language is selected, the application queries Wikimedia Commons for pronunciation audio files (`GET /commons/files?lang=<lang>&limit=20`) and lists them on the left panel.
-3. **Audio Playback**: When an audio recording is selected, it opens in the right panel (`FileMatchPanel`), where the user can listen to the recording using the integrated audio player.
-4. **Search and Match Lexemes**: The user searches for matching Wikidata lexeme forms (or reviews candidate matches) corresponding to the spoken word.
-5. **Confirm and Save**: After verifying the form, the user confirms the match. This submits a pronunciation statement (P443) to Wikidata via the backend API (`POST /lexeme/audio/add`) under the contributor's Wikimedia account.
 
+2. **Browse Audio Files**: Once a language is selected, the application retrieves pronunciation audio files from Wikimedia Commons through the backend (`GET /commons/files?lang=<lang>&limit=20`). By default, the file list displays all available pronunciation files for the selected language.
+
+3. **Filter by Commons Category**: Users can narrow the file list by selecting the **Commons category** filter and entering a category title, such as `Category:Lingua Libre pronunciation-eng`. The **All** option removes the category filter and displays the unfiltered language file list. When a custom category is applied, the frontend sends it as the `category` query parameter to the backend. See the [Commons Categories documentation](https://gerrit.wikimedia.org/r/plugins/gitiles/labs/tools/wdaudiolex-be/+/refs/heads/main/docs/COMMONS_CATEGORIES.md) for details about the backend category handling.
+
+4. **Audio Playback**: When an audio recording is selected, it opens in the right panel (`FileMatchPanel`), where the user can listen to the recording using the integrated audio player.
+
+5. **Search and Match Lexemes**: The user searches for matching Wikidata lexeme forms (or reviews candidate matches) corresponding to the spoken word.
+
+6. **Confirm and Save**: After verifying the form, the user confirms the match. This submits a pronunciation statement (P443) to Wikidata via the backend API (`POST /lexeme/audio/add`) under the contributor's Wikimedia account.
 ## Project Structure
 
 ```tree
