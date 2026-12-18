@@ -121,8 +121,17 @@ const HelpPage: React.FC = () => {
         </Typography>
         <ul>
           <li>
+            <Link
+              href={"https:" + "/" + "/wdaudiolex.toolforge.org"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Typography variant="body2">WDAudioLex Live Tool</Typography>
+            </Link>
+          </li>
+          <li>
             <Link 
-              href="https://www.wikidata.org/wiki/Wikidata:Lexicographical_data" 
+              href="https://www.wikidata.org/wiki/Wikidata:Lexicographical_data"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -153,4 +162,4 @@ const HelpPage: React.FC = () => {
   );
 };
 
-export default HelpPage; 
+export default HelpPage;
