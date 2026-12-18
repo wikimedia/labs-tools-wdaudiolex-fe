@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
@@ -202,17 +203,21 @@ const HomePage: React.FC = () => {
       </Box>
 
       {languagesError && (
-        <Box sx={{ mb: 3, display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-          <Box sx={{ flex: "1 1 240px", minWidth: 0 }}>
-            <CdxMessage type="error" message={languagesError} />
-          </Box>
-          <Button
-            size="small"
-            onClick={() => setLanguageAttempt((attempt) => attempt + 1)}
-          >
-            Try again
-          </Button>
-        </Box>
+        <Alert
+          severity="error"
+          sx={{ mb: 3 }}
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => setLanguageAttempt((attempt) => attempt + 1)}
+            >
+              Try again
+            </Button>
+          }
+        >
+          {languagesError}
+        </Alert>
       )}
 
       {!selectedLanguage && !languagesError && (
