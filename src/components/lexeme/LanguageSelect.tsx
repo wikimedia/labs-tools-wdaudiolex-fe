@@ -33,7 +33,12 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({
   onChange,
 }) => {
   const selectId = React.useId();
+  const [filter, setFilter] = React.useState("");
   const selectedKey = value ? languageKey(value) : "";
+
+  const filteredLanguages = languages.filter(lang =>
+    languageLabel(lang).toLowerCase().includes(filter.toLowerCase())
+  );
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const nextKey = event.target.value;
@@ -41,9 +46,12 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({
       onChange(null);
       return;
     }
-
     const nextLanguage = languages.find((language) => languageKey(language) === nextKey);
     onChange(nextLanguage ?? null);
+  };
+
+  const handleFilter = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setFilter(event.target.value);
   };
 
   return (
@@ -52,22 +60,32 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({
         <label className="cdx-label__label" htmlFor={selectId}>
           <span className="cdx-label__label__text">Language</span>
         </label>
-        <select
-          id={selectId}
-          className="cdx-select"
-          value={selectedKey}
-          onChange={handleChange}
-          disabled={disabled || loading}
+        <input
+          className="cdx-input"
+          placeholder="Search language…"
+          value={filter}
+          onChange={handleFilter}
           style={{ width: "100%" }}
-        >
-          <option value="">{loading ? "Loading languages…" : "Select a language"}</option>
-          {languages.map((language) => (
-            <option key={languageKey(language)} value={languageKey(language)}>
-              {languageLabel(language)}
-            </option>
-          ))}
-        </select>
+          aria-label="Search language"
+        />
       </div>
+      <select
+        id={selectId}
+        className="cdx-select"
+        value={filteredLanguages.length > 0 ? languageKey(
+          languages.find((l) => languageLabel(l).toLowerCase().includes(filter.toLowerCase())) ?? value
+        ) : selectedKey}
+        onChange={handleChange}
+        disabled={disabled || loading}
+        style={{ width: "100%" }}
+      >
+        <option value="">{loading ? "Loading languages…" : "Select a language"}</option>
+        {filteredLanguages.map((language) => (
+          <option key={languageKey(language)} value={languageKey(language)}>
+            {languageLabel(language)}
+          </option>
+        ))}
+      </select>
     </div>
   );
 };
