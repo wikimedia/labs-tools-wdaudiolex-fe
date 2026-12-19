@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { CdxDialog as CdxDialogBase } from "@wikimedia/codex";
 
 interface CdxDialogAction {
   label: string;
@@ -48,29 +47,16 @@ export const CdxDialog: React.FC<CdxDialogProps> = ({
   }
 
   return (
-    <CdxDialogBase
-      open={open}
-      title={title}
-      useCloseButton
-      closeButtonLabel="Close"
-      onUpdate:open={(isOpen: boolean) => {
-        if (!isOpen) onClose();
-      }}
-      primaryAction={{
-        label: primaryAction.label,
-        actionType: primaryAction.actionType ?? "progressive",
-        disabled: primaryAction.disabled,
-      }}
-      defaultAction={{
-        label: defaultAction.label,
-        disabled: defaultAction.disabled,
-      }}
-      onPrimary={primaryAction.onClick}
-      onDefault={defaultAction.onClick}
-    >
-      {children}
-    </CdxDialogBase>
+    <div className="cdx-dialog" role="dialog" aria-modal="true" open={open} onClickOutside={onClose}>
+      <div className="cdx-dialog__header">
+        <h2 className="cdx-dialog__title">{title}</h2>
+        <button className="cdx-dialog__close" aria-label="Close" onClick={onClose} />
+      </div>
+      <div className="cdx-dialog__body">{children}</div>
+      <div className="cdx-dialog__footer">
+        <button className="cdx-button cdx-button--action-progressive" onClick={primaryAction.onClick}>{primaryAction.label}</button>
+        <button className="cdx-button cdx-button--weight-quiet" onClick={defaultAction.onClick}>{defaultAction.label}</button>
+      </div>
+    </div>
   );
 };
-
-export default CdxDialog;
