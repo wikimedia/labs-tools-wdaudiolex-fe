@@ -240,6 +240,29 @@ const HelpPage: React.FC = () => {
               message="Yes, you need to login with your Wikimedia account to add pronunciation statements to Wikidata. Your contributions will be tracked and credited to your account."
             />
           </div>
+        <details style={faqCardStyle} className="help-message-body">
+            <summary
+              style={{
+                fontSize: "1rem",
+                fontWeight: 700,
+                color: "#202122",
+                cursor: "pointer",
+              }}
+            >
+              How does matching audio affect other forms of a lexeme?
+            </summary>
+            <CdxMessage
+              type="notice"
+              message="A lexeme can have multiple forms, such as F1, F2, and F3. When you match a recording, it is added only to the form you select and confirm. The other forms remain unchanged."
+            />
+            <p>
+              See{" "}
+              <CdxLink href="https://www.wikidata.org/wiki/Lexeme:L1883">
+                Lexeme:L1883
+              </CdxLink>{" "}
+              for an example.
+            </p>
+          </details>
         </div>
       </section>
       <section style={sectionCardStyle}>
