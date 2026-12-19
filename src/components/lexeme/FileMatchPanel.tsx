@@ -6,10 +6,6 @@ import {
   Button,
   Chip,
   CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   InputAdornment,
   Link,
   List,
@@ -85,7 +81,6 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(1);
 
-  const [loginOpen, setLoginOpen] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginLoading, setLoginLoading] = useState(false);
 
@@ -96,6 +91,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
   const [postSuccess, setPostSuccess] = useState<string | null>(null);
 
   const canPlay = Boolean(file.url && file.url.startsWith("http"));
+  const hasSession = Boolean(readToken());
   const selected = candidates.find((candidate) => candidate.form_id === selectedFormId) ?? null;
   const searchSeq = useRef(0);
   const resumedConfirm = useRef(false);
@@ -176,7 +172,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
 
     setQuery(parsedWord);
     setPostError(null);
-    setLoginOpen(false);
+    setLoginError(null);
 
     if (resume && pending) {
       resumedConfirm.current = true;
@@ -198,12 +194,8 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
       return;
     }
     setPostError(null);
+    setLoginError(null);
     setVarietyQid("");
-    if (!readToken()) {
-      setLoginError(null);
-      setLoginOpen(true);
-      return;
-    }
     setConfirmOpen(true);
   };
 
@@ -241,6 +233,10 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
 
   const handleConfirm = () => {
     if (!selected?.form_id) {
+      return;
+    }
+    if (!hasSession) {
+      handleLogin();
       return;
     }
     if (!langQid) {
@@ -480,41 +476,22 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
       </Button>
       </Paper>
 
-      <Dialog open={loginOpen} onClose={() => setLoginOpen(false)}>
-        <DialogTitle>Login with Wikimedia</DialogTitle>
-        <DialogContent>
-          <Typography variant="body2">
-            Matching writes the pronunciation on Wikidata as you. Sign in to continue.
-            Nothing is saved until you confirm the form.
-          </Typography>
-          {loginError && (
-            <Alert severity="error" sx={{ mt: 2 }}>
-              {loginError}
-            </Alert>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setLoginOpen(false)}>Cancel</Button>
-          <Button variant="contained" onClick={handleLogin} disabled={loginLoading}>
-            Login with Wikimedia
-          </Button>
-        </DialogActions>
-      </Dialog>
-
       <CdxDialog
         open={confirmOpen}
         onClose={dismissConfirm}
         title="Match this recording"
         primaryAction={{
-          label: posting ? "Saving…" : "Match audio",
+          label: hasSession
+            ? (posting ? "Saving…" : "Match audio")
+            : "Log in to publish this match",
           actionType: "progressive",
           onClick: handleConfirm,
-          disabled: posting || !langQid,
+          disabled: hasSession ? posting || !langQid : loginLoading,
         }}
         defaultAction={{
           label: "Cancel",
           onClick: dismissConfirm,
-          disabled: posting,
+          disabled: posting || loginLoading,
         }}
       >
         <Typography variant="body2" sx={{ mb: 1 }}>
@@ -568,6 +545,11 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
           sx={{ mt: 2 }}
         />
         <LicenceNotice />
+        {loginError && (
+          <Alert severity="error" sx={{ mt: 2 }}>
+            {loginError}
+          </Alert>
+        )}
         {postError && (
           <Alert severity="error" sx={{ mt: 2 }}>
             {postError}
