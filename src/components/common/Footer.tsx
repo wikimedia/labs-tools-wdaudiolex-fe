@@ -1,97 +1,89 @@
 import React from "react";
-import { Box, Link, Typography } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
 
-const labelSx = {
+import { CdxLink } from "../codex/CdxLink";
+
+const labelStyle: React.CSSProperties = {
   color: "#72777d",
   fontSize: "10px",
   fontWeight: 700,
 };
 
+const linkStyle: React.CSSProperties = {
+  color: "var(--color-progressive, #36c)",
+  textDecoration: "underline",
+  whiteSpace: "nowrap",
+};
+
 const Footer: React.FC = () => {
   return (
-    <Box
-      component="footer"
-      sx={{
-        mt: "auto",
-        bgcolor: "#f8f9fa",
+    <footer
+      style={{
+        marginTop: "auto",
+        backgroundColor: "#f8f9fa",
         borderTop: "1px solid #a2a9b1",
         height: 64,
         display: "flex",
         alignItems: "center",
       }}
     >
-      <Box
-        sx={{
+      <div
+        style={{
           width: "100%",
           maxWidth: "80rem",
-          mx: "auto",
-          px: { xs: 2, sm: 3, lg: 4 },
+          margin: "0 auto",
+          padding: "0 16px",
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 1.5,
+          gap: 12,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Typography component="span" sx={labelSx}>
-            Powered by
-          </Typography>
-          <Link href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer" sx={{ display: "flex" }}>
-            <Box
-              component="img"
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={labelStyle}>Powered by</span>
+          <CdxLink
+            href="https://www.wikidata.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "flex" }}
+          >
+            <img
               src="https://upload.wikimedia.org/wikipedia/commons/6/66/Wikidata-logo-en.svg"
               alt="Wikidata"
-              sx={{ width: 64, height: "auto", display: "block" }}
+              style={{ width: 64, height: "auto", display: "block" }}
             />
-          </Link>
-        </Box>
+          </CdxLink>
+        </div>
 
-        <Typography
-          component="p"
-          sx={{
+        <p
+          style={{
             color: "#72777d",
             fontSize: "12px",
             textAlign: "center",
-            m: 0,
+            margin: 0,
             flex: "1 1 auto",
             whiteSpace: "nowrap",
           }}
         >
-          License for content: <Box component="span" sx={{ fontWeight: 700 }}>CC0 for data</Box>
+          License for content: <strong>CC0 for data</strong>
           {", "}
-          <Box component="span" sx={{ fontWeight: 700 }}>CC-BY-SA for text and media</Box>
+          <strong>CC-BY-SA for text and media</strong>
           {" | "}
-          <Link
+          <CdxLink
             href="https://phabricator.wikimedia.org/tag/wdaudiolex/"
             target="_blank"
             rel="noopener noreferrer"
-            sx={{ color: "#72777d", whiteSpace: "nowrap" }}
+            style={linkStyle}
           >
             Report technical problems on our phabricator board.
-          </Link>
+          </CdxLink>
           {" | "}
-          <Link component={RouterLink} to="/privacy" sx={{ color: "#72777d", whiteSpace: "nowrap" }}>
+          <CdxLink href="/privacy" style={linkStyle}>
             Privacy
-          </Link>
-        </Typography>
-
-        {/* <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <Typography component="span" sx={{ ...labelSx, mb: 0 }}>
-            Supported by
-          </Typography>
-          <Link href="https://www.wikimedia.de/" target="_blank" rel="noopener noreferrer">
-            <Box
-              component="img"
-              src="/Wikimedia_Deutschland-Logo.svg"
-              alt="Wikimedia Deutschland"
-              sx={{ width: 48, height: 48, display: "block" }}
-            />
-          </Link>
-        </Box> */}
-      </Box>
-    </Box>
+          </CdxLink>
+        </p>
+      </div>
+    </footer>
   );
 };
 
