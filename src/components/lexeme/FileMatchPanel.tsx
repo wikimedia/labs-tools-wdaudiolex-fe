@@ -535,6 +535,12 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
         </Typography>
         <Typography variant="body2" sx={{ mb: 1 }}>
           <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
+            Representation:
+          </Typography>
+          {selected?.form_representation || selected?.lemma || "Unlabeled form"}
+        </Typography>
+        <Typography variant="body2" sx={{ mb: 1 }}>
+          <Typography component="strong" sx={{ fontWeight: 600, mr: 0.5 }}>
             File:
           </Typography>
           <Link
