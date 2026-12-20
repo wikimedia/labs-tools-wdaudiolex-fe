@@ -5,12 +5,15 @@ import type {
   AddPronunciationBody,
   AddPronunciationResult,
   AuthSession,
+  CommonsFileUrlResponse,
   CommonsFilesResponse,
   ContributionRecord,
   Language,
   LoginStart,
   MatchFileInput,
   MatchLexemesResponse,
+  WikidataLexeme,
+  WikidataLexemeResponse,
 } from "./types";
 
 const API_BASE_URL =
@@ -22,6 +25,8 @@ const apiClient = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+const pendingCommonsFileUrls = new Map<string, Promise<string | null>>();
 
 apiClient.interceptors.request.use((config) => {
   const token = readToken();
@@ -96,6 +101,25 @@ export async function matchLexemes(
     { lang, files },
   );
   return data;
+}
+
+export async function getLexeme(lexemeId: string): Promise<WikidataLexemeResponse> {
+  const { data } = await apiClient.get<WikidataLexemeResponse>(
+    `/lexeme/${encodeURIComponent(lexemeId)}`,
+  );
+  return data;
+}
+
+export async function getCommonsFileUrl(title: string): Promise<string | null> {
+  const pending = pendingCommonsFileUrls.get(title);
+  if (pending) return pending;
+
+  const request = apiClient
+    .get<CommonsFileUrlResponse>(`/file/url/${encodeURIComponent(title)}`)
+    .then(({ data }) => data.url)
+    .finally(() => pendingCommonsFileUrls.delete(title));
+  pendingCommonsFileUrls.set(title, request);
+  return request;
 }
 
 export async function startLogin(): Promise<LoginStart> {

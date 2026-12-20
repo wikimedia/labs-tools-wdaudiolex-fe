@@ -57,6 +57,33 @@ export interface MatchLexemesResponse {
   results: MatchFileResult[];
 }
 
+export interface WikidataLexeme {
+  id: string;
+  language: string;
+  lexicalCategory: string;
+  lemmas: Record<string, { value: string }>;
+  senses: Array<{
+    id: string;
+    glosses?: Record<string, { value: string }>;
+  }>;
+  forms: Array<{
+    id: string;
+    representations?: Record<string, { value: string }>;
+    grammaticalFeatures?: string[];
+    claims?: Record<string, Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>>;
+  }>;
+}
+
+export interface WikidataLexemeResponse {
+  lexeme: WikidataLexeme;
+  labels: Record<string, string>;
+}
+
+export interface CommonsFileUrlResponse {
+  title: string;
+  url: string | null;
+}
+
 export interface LoginStart {
   redirect_string: string;
   request_token: string;

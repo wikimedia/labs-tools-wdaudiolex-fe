@@ -182,7 +182,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
     try {
       audio.src = currentSource;
       audio.load();
-      fetchAudioData().catch(console.warn);
+      if (!compact) fetchAudioData().catch(console.warn);
     } catch (err) {
       console.error("Error setting up audio:", err);
       setError("Failed to initialize audio player.");
@@ -199,7 +199,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
       audio.removeEventListener("progress", handleProgress);
       audio.src = "";
     };
-  }, [currentSource, generateFallbackUrls, tryNextSource, attemptedSources]);
+  }, [currentSource, generateFallbackUrls, tryNextSource, attemptedSources, compact]);
 
   const fetchAudioData = useCallback(async () => {
     try {
@@ -283,10 +283,12 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
     if (audioRef.current) {
       if (isPlaying) {
         audioRef.current.pause();
+        setIsPlaying(false);
       } else {
-        audioRef.current.play();
+        audioRef.current.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setError("Audio playback could not start."));
       }
-      setIsPlaying(!isPlaying);
     }
   }, [isPlaying]);
 
@@ -339,6 +341,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
   }, [currentSource, title]);
 
   const formatTime = useCallback((time: number): string => {
+    if (time > 0 && time < 1) return `${time.toFixed(1)}s`;
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
@@ -390,7 +393,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
             <Button
               variant="outlined"
               size="small"
-              color="secondary"
+              color="primary"
               onClick={() => setShowNativePlayer(prev => !prev)}
             >
               {showNativePlayer ? "Hide" : "Show"} Native Player

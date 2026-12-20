@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import { cdxIconSearch } from "@wikimedia/codex-icons";
 import { CdxIcon } from "../codex/CdxIcon";
 import {
@@ -423,14 +424,27 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
                       </Typography>
                       <Typography component="span" variant="caption" sx={{ display: "block", mt: 0.5 }}>
                         {formId ? (
-                          <Link
-                            href={wikidataFormUrl(formId)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(event) => event.stopPropagation()}
-                          >
-                            {formId}
-                          </Link>
+                          <>
+                            <Link
+                              href={wikidataFormUrl(formId)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              {formId}
+                            </Link>
+                            {candidate.lexeme_id && (
+                              <Link
+                                component={RouterLink}
+                                to={`/lexeme/${encodeURIComponent(candidate.lexeme_id)}`}
+                                state={{ file, lang, langQid, languageLabel }}
+                                onClick={(event) => event.stopPropagation()}
+                                sx={{ ml: 1 }}
+                              >
+                                View lexeme
+                              </Link>
+                            )}
+                          </>
                         ) : "No form id"}
                         {candidate.already_has_audio ? " · already has audio" : ""}
                         {features.length > 0 && " · "}
