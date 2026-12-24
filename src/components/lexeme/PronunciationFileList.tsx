@@ -122,6 +122,12 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
                 key={fileKey(file, index)}
                 selected={file.title === selectedTitle}
                 onClick={() => onSelect(file)}
+                sx={{
+                  "&:focus-visible": {
+                    outline: (theme) => `2px solid ${theme.palette.primary.main}`,
+                    outlineOffset: "-2px",
+                  },
+                }}
               >
                 <ListItemText
                   sx={{ minWidth: 0 }}
