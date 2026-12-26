@@ -86,4 +86,9 @@ describe( "PronunciationFileList filter", () => {
 		renderList( { files: [], loading: true } );
 		expect( screen.queryByLabelText( "Filter files" ) ).not.toBeInTheDocument();
 	} );
+
+	test( "shows the empty message when there are no files", () => {
+		renderList( { files: [] } );
+		expect( screen.getByText( "No pronunciation files for this language." ) ).toBeInTheDocument();
+	} );
 } );
