@@ -72,9 +72,7 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({
       <select
         id={selectId}
         className="cdx-select"
-        value={filteredLanguages.length > 0 ? languageKey(
-          languages.find((l) => languageLabel(l).toLowerCase().includes(filter.toLowerCase())) ?? value
-        ) : selectedKey}
+        value={selectedKey}
         onChange={handleChange}
         disabled={disabled || loading}
         style={{ width: "100%" }}
