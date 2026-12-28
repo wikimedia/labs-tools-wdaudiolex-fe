@@ -1,5 +1,4 @@
 import React from "react";
-import { TextInput as CdxTextInput } from "@wikimedia/codex";
 
 interface CdxTextFieldProps {
   label: string;
@@ -10,6 +9,8 @@ interface CdxTextFieldProps {
   disabled?: boolean;
 }
 
+// @wikimedia/codex ships Vue components, which React cannot render,
+// so use the CSS-only Codex text input markup.
 export const CdxTextField: React.FC<CdxTextFieldProps> = ({
   label,
   value,
@@ -18,22 +19,28 @@ export const CdxTextField: React.FC<CdxTextFieldProps> = ({
   placeholder,
   disabled = false,
 }) => {
-  const inputId = id ?? React.useId();
+  const generatedId = React.useId();
+  const inputId = id ?? generatedId;
+  const labelClass = disabled ? "cdx-label cdx-label--disabled" : "cdx-label";
 
   return (
-    <div className="cdx-text-field">
-      <label className="cdx-label" htmlFor={inputId}>
-        {label}
-      </label>
-      <CdxTextInput
-        id={inputId}
-        value={value}
-        placeholder={placeholder}
-        disabled={disabled}
-        onInput={(event: Event) =>
-          onChange((event.target as HTMLInputElement).value)
-        }
-      />
+    <div className="cdx-field">
+      <div className={labelClass}>
+        <label className="cdx-label__label" htmlFor={inputId}>
+          <span className="cdx-label__label__text">{label}</span>
+        </label>
+      </div>
+      <div className="cdx-text-input">
+        <input
+          id={inputId}
+          className="cdx-text-input__input"
+          type="text"
+          value={value}
+          placeholder={placeholder}
+          disabled={disabled}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </div>
     </div>
   );
 };

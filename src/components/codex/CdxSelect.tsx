@@ -1,5 +1,4 @@
 import React from "react";
-import { Select as CdxSelectBase } from "@wikimedia/codex";
 
 export interface CdxSelectOption {
   value: string;
@@ -15,6 +14,8 @@ interface CdxSelectProps {
   disabled?: boolean;
 }
 
+// @wikimedia/codex ships Vue components, which React cannot render,
+// so use the CSS-only Codex select markup.
 export const CdxSelect: React.FC<CdxSelectProps> = ({
   label,
   options,
@@ -23,22 +24,32 @@ export const CdxSelect: React.FC<CdxSelectProps> = ({
   id,
   disabled = false,
 }) => {
-  const selectId = id ?? React.useId();
+  const generatedId = React.useId();
+  const selectId = id ?? generatedId;
+  const labelClass = disabled ? "cdx-label cdx-label--disabled" : "cdx-label";
+  const hasValue = options.some((option) => option.value === value);
 
   return (
-    <div className="cdx-select-field">
-      <label className="cdx-label" htmlFor={selectId}>
-        {label}
-      </label>
-      <CdxSelectBase
+    <div className="cdx-field">
+      <div className={labelClass}>
+        <label className="cdx-label__label" htmlFor={selectId}>
+          <span className="cdx-label__label__text">{label}</span>
+        </label>
+      </div>
+      <select
         id={selectId}
-        selected={value}
-        menuItems={options}
+        className="cdx-select"
+        value={value}
         disabled={disabled}
-        onSelectionChange={(selection: string | number | null) =>
-          onChange(selection == null ? "" : String(selection))
-        }
-      />
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {hasValue ? null : <option value="">Choose an option</option>}
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
     </div>
   );
 };

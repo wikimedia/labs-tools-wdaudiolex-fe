@@ -3,7 +3,7 @@ import React from "react";
 import { CdxLink } from "../codex/CdxLink";
 
 const labelStyle: React.CSSProperties = {
-  color: "#72777d",
+  color: "var(--color-placeholder, #72777d)",
   fontSize: "10px",
   fontWeight: 700,
 };
@@ -19,8 +19,8 @@ const Footer: React.FC = () => {
     <footer
       style={{
         marginTop: "auto",
-        backgroundColor: "#f8f9fa",
-        borderTop: "1px solid #a2a9b1",
+        backgroundColor: "var(--background-color-neutral-subtle, #f8f9fa)",
+        borderTop: "1px solid var(--border-color-subtle, #c8ccd1)",
         height: 64,
         display: "flex",
         alignItems: "center",
@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
 
         <p
           style={{
-            color: "#72777d",
+            color: "var(--color-placeholder, #72777d)",
             fontSize: "12px",
             textAlign: "center",
             margin: 0,

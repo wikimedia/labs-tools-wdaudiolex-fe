@@ -1,10 +1,45 @@
 @import './styles/colors.css';
 @import 'tailwindcss';
 
+/*
+ * Tokens the Codex root file leaves out. Wikidata writes in the reader's
+ * sans-serif font, with a 2px corner and a 32px control.
+ */
+:root {
+  --font-family-base: sans-serif;
+  --font-family-heading-main:
+    "Linux Libertine", "Georgia", "Times", "Source Serif Pro", serif;
+  --border-radius-base: 2px;
+  --min-size-interactive-pointer: 32px;
+}
+
 body {
-  font-family: sans-serif;
+  font-family: var(--font-family-base);
   color: var(--color-base, #202122);
   background: var(--background-color-base, #fff);
+}
+
+.wdaudiolex-language-select .cdx-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--min-size-interactive-pointer, 32px);
+  margin: 0 0 4px;
+  border: 1px solid var(--border-color-base, #a2a9b1);
+  border-radius: var(--border-radius-base, 2px);
+  padding: 4px 8px;
+  background: var(--background-color-base, #fff);
+  color: var(--color-base, #202122);
+  font: inherit;
+}
+
+.wdaudiolex-language-select .cdx-input:focus {
+  outline: 1px solid var(--outline-color-progressive--focus, #36c);
+  border-color: var(--border-color-progressive--focus, #36c);
+}
+
+.wdaudiolex-language-select .cdx-input::placeholder {
+  color: var(--color-placeholder, #72777d);
 }
 
 .cdx-navbar {

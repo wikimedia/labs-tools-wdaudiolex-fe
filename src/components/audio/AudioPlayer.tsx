@@ -10,13 +10,14 @@ import {
   Button
 } from "@mui/material";
 import {
-  PlayArrow,
-  Pause,
-  VolumeUp,
-  VolumeOff,
-  DownloadOutlined,
-  Speed
-} from "@mui/icons-material";
+  cdxIconClock,
+  cdxIconDownload,
+  cdxIconPause,
+  cdxIconPlay,
+  cdxIconVolumeOff,
+  cdxIconVolumeUp,
+} from "@wikimedia/codex-icons";
+import { CdxIcon } from "../codex/CdxIcon";
 
 interface AudioPlayerProps {
   audioUrl: string;
@@ -426,7 +427,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
           aria-label={isPlaying ? "Pause" : "Play"}
           aria-pressed={isPlaying}
         >
-          {isPlaying ? <Pause /> : <PlayArrow />}
+          <CdxIcon icon={isPlaying ? cdxIconPause : cdxIconPlay} decorative />
         </IconButton>
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
           <Slider
@@ -443,7 +444,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
           </Box>
         </Box>
         <IconButton onClick={toggleMute} size="small" aria-label={isMuted ? "Unmute" : "Mute"}>
-          {isMuted ? <VolumeOff /> : <VolumeUp />}
+          <CdxIcon icon={isMuted ? cdxIconVolumeOff : cdxIconVolumeUp} decorative />
         </IconButton>
       </Box>
     );
@@ -471,7 +472,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
           aria-label={isPlaying ? "Pause" : "Play"}
           aria-pressed={isPlaying}
         >
-          {isPlaying ? <Pause /> : <PlayArrow />}
+          <CdxIcon icon={isPlaying ? cdxIconPause : cdxIconPlay} decorative />
         </IconButton>
 
         <Box sx={{ mx: 2, flexGrow: 1 }}>
@@ -510,7 +511,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
             aria-label={isMuted ? "Unmute" : "Mute"}
             aria-pressed={isMuted}
           >
-            {isMuted ? <VolumeOff /> : <VolumeUp />}
+            <CdxIcon icon={isMuted ? cdxIconVolumeOff : cdxIconVolumeUp} decorative />
           </IconButton>
 
           <Slider
@@ -526,13 +527,13 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
 
         <Box>
           <IconButton onClick={handlePlaybackRateChange} size="small" title={`Playback speed: ${playbackRate}x`}>
-            <Speed />
+            <CdxIcon icon={cdxIconClock} decorative />
             <Typography variant="caption" sx={{ ml: 0.5 }}>{playbackRate}x</Typography>
           </IconButton>
 
           {showDownload && (
             <IconButton onClick={handleDownload} size="small" title="Download audio">
-              <DownloadOutlined />
+              <CdxIcon icon={cdxIconDownload} decorative />
             </IconButton>
           )}
         </Box>

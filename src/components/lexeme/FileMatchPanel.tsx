@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import SearchIcon from "@mui/icons-material/Search";
+import { cdxIconSearch } from "@wikimedia/codex-icons";
+import { CdxIcon } from "../codex/CdxIcon";
 import {
   Alert,
   Box,
@@ -320,7 +321,7 @@ const FileMatchPanel: React.FC<FileMatchPanelProps> = ({
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon fontSize="small" />
+                <CdxIcon icon={cdxIconSearch} decorative />
               </InputAdornment>
             ),
           }}

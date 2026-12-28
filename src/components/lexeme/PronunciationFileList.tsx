@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
-import ClearIcon from "@mui/icons-material/Clear";
-import FilterListIcon from "@mui/icons-material/FilterList";
+import { cdxIconClear, cdxIconFunnel } from "@wikimedia/codex-icons";
+import { CdxIcon } from "../codex/CdxIcon";
 import {
   Alert,
   Box,
@@ -94,13 +94,13 @@ const PronunciationFileList: React.FC<PronunciationFileListProps> = ({
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <FilterListIcon fontSize="small" />
+                <CdxIcon icon={cdxIconFunnel} decorative />
               </InputAdornment>
             ),
             endAdornment: filter ? (
               <InputAdornment position="end">
                 <IconButton size="small" aria-label="Clear filter" onClick={() => setFilter("")}>
-                  <ClearIcon fontSize="small" />
+                  <CdxIcon icon={cdxIconClear} decorative />
                 </IconButton>
               </InputAdornment>
             ) : undefined,
