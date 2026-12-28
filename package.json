@@ -11,7 +11,6 @@
     "jest": "jest",
     "vitest": "vitest",
     "test": "npm run lint && npm run build"
-
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -31,6 +30,7 @@
     "@wikimedia/codex-icons": "^1.21.1",
     "axios": "^1.8.4",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "lucide-react": "^0.416.0",
     "preline": "^2.4.1",
     "react": "^18.3.1",
